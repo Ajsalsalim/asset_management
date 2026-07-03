@@ -1,0 +1,25 @@
+extends ../layout
+
+block content
+  .row
+    .col-md-12
+      h2 Asset Categories
+      a.btn.btn-primary.mb-3(href="/categories/add") Add Category
+
+      table#categoryTable.table.table-striped
+        thead
+          tr
+            th ID
+            th Name
+            th Description
+            th Actions
+        tbody
+          each cat in categories
+            tr
+              td= cat.id
+              td= cat.name
+              td= cat.description
+              td
+                a.btn.btn-sm.btn-info(href="/categories/edit/" + cat.id) Edit
+                form.d-inline(action="/categories/" + cat.id + "?_method=DELETE" method="POST" onsubmit="return confirm('Are you sure?')")
+                  button.btn.btn-sm.btn-danger(type="submit") Delete

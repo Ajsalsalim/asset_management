@@ -1,0 +1,37 @@
+extends ../layout
+
+block content
+  .row
+    .col-md-12
+      h2 Asset History
+
+      table#historyTable.table.table-striped
+        thead
+          tr
+            th ID
+            th Asset Name
+            th Serial Number
+            th Transaction Type
+            th Employee
+            th Issue Date
+            th Return Date
+            th Reason
+            th Created Date
+        tbody
+          each transaction in transactions
+            tr
+              td= transaction.id
+              td= transaction.Asset ? transaction.Asset.name : 'N/A'
+              td= transaction.Asset ? transaction.Asset.serialNumber : 'N/A'
+              td
+                if transaction.transactionType === 'issue'
+                  span.badge.badge-info Issued
+                else if transaction.transactionType === 'return'
+                  span.badge.badge-success Returned
+                else if transaction.transactionType === 'scrap'
+                  span.badge.badge-danger Scrapped
+              td= transaction.Employee ? transaction.Employee.name : 'N/A'
+              td= transaction.issueDate ? new Date(transaction.issueDate).toLocaleDateString() : 'N/A'
+              td= transaction.returnDate ? new Date(transaction.returnDate).toLocaleDateString() : 'N/A'
+              td= transaction.reason || transaction.remarks
+              td= new Date(transaction.createdAt).toLocaleDateString()

@@ -1,0 +1,42 @@
+extends ../layout
+
+block content
+  .row
+    .col-md-12
+      h2 Employees
+      a.btn.btn-primary.mb-3(href="/employees/add") Add Employee
+      
+      .form-inline.mb-3
+        input#searchInput.form-control.mr-2(type="text" placeholder="Search employees...")
+        button#searchBtn.btn.btn-secondary(type="button") Search
+        a.btn.btn-secondary.ml-2(href="/employees") Clear
+
+      table#employeeTable.table.table-striped
+        thead
+          tr
+            th ID
+            th Name
+            th Email
+            th Phone
+            th Department
+            th Designation
+            th Status
+            th Actions
+        tbody
+          each employee in employees
+            tr
+              td= employee.id
+              td= employee.name
+              td= employee.email
+              td= employee.phone
+              td= employee.department
+              td= employee.designation
+              td
+                if employee.status === 'active'
+                  span.badge.badge-success Active
+                else
+                  span.badge.badge-danger Inactive
+              td
+                a.btn.btn-sm.btn-info(href="/employees/edit/" + employee.id) Edit
+                form.d-inline(action="/employees/" + employee.id + "?_method=DELETE" method="POST" onsubmit="return confirm('Are you sure?')")
+                  button.btn.btn-sm.btn-danger(type="submit") Delete

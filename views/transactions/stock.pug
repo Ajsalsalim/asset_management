@@ -1,0 +1,34 @@
+extends ../layout
+
+block content
+  .row
+    .col-md-12
+      h2 Stock View
+      p Total Value: Rs. #{totalValue}
+
+      table#stockTable.table.table-striped
+        thead
+          tr
+            th ID
+            th Name
+            th Serial Number
+            th Category
+            th Model
+            th Make
+            th Purchase Price
+            th Location
+            th Actions
+        tbody
+          each asset in assets
+            tr
+              td= asset.id
+              td= asset.name
+              td= asset.serialNumber
+              td= asset.AssetCategory ? asset.AssetCategory.name : 'N/A'
+              td= asset.model
+              td= asset.make
+              td= asset.purchasePrice
+              td= asset.location
+              td
+                a.btn.btn-sm.btn-warning(href="/transactions/issue") Issue
+                a.btn.btn-sm.btn-secondary(href="/transactions/asset/" + asset.id) History

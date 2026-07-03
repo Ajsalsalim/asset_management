@@ -1,0 +1,31 @@
+extends ../layout
+
+block content
+  .row
+    .col-md-8.offset-md-2
+      h2 Scrap Asset
+      
+      form(method="POST" action="/transactions/scrap")
+        .form-group
+          label Asset
+          select.form-control(name="assetId" required)
+            option(value="") Select Asset
+            each asset in assets
+              option(value= asset.id)= asset.name + ' (' + asset.serialNumber + ')'
+        
+        .form-group
+          label Reason for Scrap
+          select.form-control(name="reason" required)
+            option(value="") Select Reason
+            option(value="damage") Damaged
+            option(value="obsolete") Obsolete
+            option(value="lost") Lost
+            option(value="non_functional") Non-Functional
+            option(value="other") Other
+        
+        .form-group
+          label Remarks
+          textarea.form-control(name="remarks" rows="3")
+        
+        button.btn.btn-primary(type="submit") Scrap Asset
+        a.btn.btn-secondary(href="/transactions/history") Cancel

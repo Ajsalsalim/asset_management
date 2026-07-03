@@ -1,0 +1,56 @@
+extends ../layout
+
+block content
+  .row
+    .col-md-12
+      h2 Assets
+      a.btn.btn-primary.mb-3(href="/assets/add") Add Asset
+      
+      .form-inline.mb-3
+        input#searchInput.form-control.mr-2(type="text" placeholder="Search assets...")
+        select.form-control.mr-2(id="categoryFilter")
+          option(value="") All Categories
+          each cat in categories
+            option(value= cat.id)= cat.name
+        select.form-control.mr-2(id="statusFilter")
+          option(value="") All Status
+          option(value="in_stock") In Stock
+          option(value="issued") Issued
+          option(value="scrapped") Scrapped
+        button#searchBtn.btn.btn-secondary(type="button") Filter
+        a.btn.btn-secondary.ml-2(href="/assets") Clear
+
+      table#assetTable.table.table-striped
+        thead
+          tr
+            th ID
+            th Name
+            th Serial Number
+            th Model
+            th Make
+            th Category
+            th Purchase Price
+            th Status
+            th Actions
+        tbody
+          each asset in assets
+            tr
+              td= asset.id
+              td= asset.name
+              td= asset.serialNumber
+              td= asset.model
+              td= asset.make
+              td= asset.AssetCategory ? asset.AssetCategory.name : 'N/A'
+              td= asset.purchasePrice
+              td
+                if asset.status === 'in_stock'
+                  span.badge.badge-success In Stock
+                else if asset.status === 'issued'
+                  span.badge.badge-warning Issued
+                else if asset.status === 'scrapped'
+                  span.badge.badge-danger Scrapped
+              td
+                a.btn.btn-sm.btn-info(href="/assets/edit/" + asset.id) Edit
+                a.btn.btn-sm.btn-secondary(href="/transactions/asset/" + asset.id) History
+                form.d-inline(action="/assets/" + asset.id + "?_method=DELETE" method="POST" onsubmit="return confirm('Are you sure?')")
+                  button.btn.btn-sm.btn-danger(type="submit") Delete

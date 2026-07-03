@@ -1,0 +1,29 @@
+extends layout
+
+block content
+  .row
+    .col-md-3
+      .card.text-white.bg-primary
+        .card-body
+          h5.card-title Employees
+          p.card-text Total: #{totalEmployees}
+    .col-md-3
+      .card.text-white.bg-success
+        .card-body
+          h5.card-title Assets in Stock
+          p.card-text #{assetsInStock}
+    .col-md-3
+      .card.text-white.bg-warning
+        .card-body
+          h5.card-title Assets Issued
+          p.card-text #{assetsIssued}
+    .col-md-3
+      .card.text-white.bg-info
+        .card-body
+          h5.card-title Categories
+          p.card-text #{totalCategories}
+
+  .row.mt-5
+    .col-md-12
+      h2 Welcome to Asset Management System
+      p This system helps you track company assets assigned to employees. Use the navigation menu above to manage employees, assets, categories, and view transaction history.

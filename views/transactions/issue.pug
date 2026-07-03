@@ -1,0 +1,32 @@
+extends ../layout
+
+block content
+  .row
+    .col-md-8.offset-md-2
+      h2 Issue Asset
+      
+      form(method="POST" action="/transactions/issue")
+        .form-group
+          label Asset
+          select.form-control(name="assetId" required)
+            option(value="") Select Asset
+            each asset in assets
+              option(value= asset.id)= asset.name + ' (' + asset.serialNumber + ')'
+        
+        .form-group
+          label Employee
+          select.form-control(name="employeeId" required)
+            option(value="") Select Employee
+            each emp in employees
+              option(value= emp.id)= emp.name
+        
+        .form-group
+          label Issue Date
+          input.form-control(type="date" name="issueDate" required)
+        
+        .form-group
+          label Remarks
+          textarea.form-control(name="remarks" rows="3")
+        
+        button.btn.btn-primary(type="submit") Issue Asset
+        a.btn.btn-secondary(href="/transactions/stock") Cancel

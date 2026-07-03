@@ -1,0 +1,18 @@
+extends ../layout
+
+block content
+  .row
+    .col-md-8.offset-md-2
+      h2= category ? 'Edit Category' : 'Add Category'
+      
+      form(method="POST" action= category ? '/categories/' + category.id + '?_method=PUT' : '/categories')
+        .form-group
+          label Name
+          input.form-control(type="text" name="name" value= category ? category.name : '' required)
+        
+        .form-group
+          label Description
+          textarea.form-control(name="description" rows="3")= category ? category.description : ''
+        
+        button.btn.btn-primary(type="submit")= category ? 'Update' : 'Add'
+        a.btn.btn-secondary(href="/categories") Cancel

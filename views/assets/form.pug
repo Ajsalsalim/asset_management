@@ -1,0 +1,57 @@
+extends ../layout
+
+block content
+  .row
+    .col-md-8.offset-md-2
+      h2= asset ? 'Edit Asset' : 'Add Asset'
+      
+      form(method="POST" action= asset ? '/assets/' + asset.id + '?_method=PUT' : '/assets')
+        .form-group
+          label Name
+          input.form-control(type="text" name="name" value= asset ? asset.name : '' required)
+        
+        .form-group
+          label Serial Number
+          input.form-control(type="text" name="serialNumber" value= asset ? asset.serialNumber : '' required)
+        
+        .form-group
+          label Model
+          input.form-control(type="text" name="model" value= asset ? asset.model : '')
+        
+        .form-group
+          label Make
+          input.form-control(type="text" name="make" value= asset ? asset.make : '')
+        
+        .form-group
+          label Category
+          select.form-control(name="categoryId")
+            option(value="") Select Category
+            each cat in categories
+              option(value= cat.id selected= asset && asset.categoryId === cat.id)= cat.name
+        
+        .form-group
+          label Purchase Date
+          input.form-control(type="date" name="purchaseDate" value= asset ? asset.purchaseDate : '')
+        
+        .form-group
+          label Purchase Price
+          input.form-control(type="number" step="0.01" name="purchasePrice" value= asset ? asset.purchasePrice : '')
+        
+        .form-group
+          label Location
+          input.form-control(type="text" name="location" value= asset ? asset.location : '')
+        
+        if asset
+          .form-group
+            label Status
+            select.form-control(name="status")
+              option(value="in_stock" selected= asset.status === 'in_stock') In Stock
+              option(value="issued" selected= asset.status === 'issued') Issued
+              option(value="scrapped" selected= asset.status === 'scrapped') Scrapped
+        
+        .form-group
+          label Remarks
+          textarea.form-control(name="remarks" rows="3")= asset ? asset.remarks : ''
+        
+        button.btn.btn-primary(type="submit")= asset ? 'Update' : 'Add'
+        a.btn.btn-secondary(href="/assets") Cancel

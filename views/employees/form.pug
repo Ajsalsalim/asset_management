@@ -1,0 +1,37 @@
+extends ../layout
+
+block content
+  .row
+    .col-md-8.offset-md-2
+      h2= employee ? 'Edit Employee' : 'Add Employee'
+      
+      form(method="POST" action= employee ? '/employees/' + employee.id + '?_method=PUT' : '/employees')
+        .form-group
+          label Name
+          input.form-control(type="text" name="name" value= employee ? employee.name : '' required)
+        
+        .form-group
+          label Email
+          input.form-control(type="email" name="email" value= employee ? employee.email : '')
+        
+        .form-group
+          label Phone
+          input.form-control(type="text" name="phone" value= employee ? employee.phone : '')
+        
+        .form-group
+          label Department
+          input.form-control(type="text" name="department" value= employee ? employee.department : '')
+        
+        .form-group
+          label Designation
+          input.form-control(type="text" name="designation" value= employee ? employee.designation : '')
+        
+        if employee
+          .form-group
+            label Status
+            select.form-control(name="status")
+              option(value="active" selected= employee.status === 'active') Active
+              option(value="inactive" selected= employee.status === 'inactive') Inactive
+        
+        button.btn.btn-primary(type="submit")= employee ? 'Update' : 'Add'
+        a.btn.btn-secondary(href="/employees") Cancel

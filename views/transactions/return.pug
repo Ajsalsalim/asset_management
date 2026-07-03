@@ -1,0 +1,35 @@
+extends ../layout
+
+block content
+  .row
+    .col-md-8.offset-md-2
+      h2 Return Asset
+      
+      form(method="POST" action="/transactions/return")
+        .form-group
+          label Asset
+          select.form-control(name="assetId" required)
+            option(value="") Select Asset
+            each asset in assets
+              option(value= asset.id)= asset.name + ' (' + asset.serialNumber + ')'
+        
+        .form-group
+          label Return Date
+          input.form-control(type="date" name="returnDate" required)
+        
+        .form-group
+          label Reason for Return
+          select.form-control(name="reason" required)
+            option(value="") Select Reason
+            option(value="upgrade") Upgrade
+            option(value="repair") Repair
+            option(value="end_of_life") End of Life
+            option(value="resignation") Employee Resignation
+            option(value="other") Other
+        
+        .form-group
+          label Remarks
+          textarea.form-control(name="remarks" rows="3")
+        
+        button.btn.btn-primary(type="submit") Return Asset
+        a.btn.btn-secondary(href="/transactions/history") Cancel
